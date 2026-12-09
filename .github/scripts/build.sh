@@ -8,7 +8,7 @@ if [[ "${1:-}" == "-c" ]]; then
 elif [[ "${1:-}" == "-g" ]]; then
     use_gentoo_source_tar=true && shift
 fi
-crubit_rev="${1:-d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae}"
+crubit_rev="${1:-""}"
 
 . "/repo/scripts/shared.sh"
 

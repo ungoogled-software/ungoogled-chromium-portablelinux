@@ -48,7 +48,7 @@ setup_paths() {
 fetch_sources() {
 	local use_clone="${1:-false}"
 	local use_gentoo_source_tar="${2:-false}"
-	local crubit_rev="${3:-d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae}"
+	local crubit_rev="${3}"
 
 	local stamp="${_src_dir}/.downloaded.stamp"
 	if [ -f "${stamp}" ]; then
@@ -74,7 +74,11 @@ fetch_sources() {
 	fi
 
     # fetch crubit with specified commit (legacy way since git version on debian is older than 2.49)
+	if [ -z "$crubit_rev" ]; then
+		crubit_rev="$(cat ${_src_dir}/tools/rust/update_rust.py|grep -m 1 CRUBIT_REVISION|sed "s/CRUBIT_REVISION\s=\s'\([0-9a-f]*\)'/\1/")"
+	fi
 	git clone https://chromium.googlesource.com/external/github.com/google/crubit.git ${_src_dir}/crubit
+	echo "checking out crubit revision '$crubit_rev'"
 	( cd ${_src_dir}/crubit && git checkout $crubit_rev && rm rust-toolchain.toml )
 	
 	touch "${stamp}"

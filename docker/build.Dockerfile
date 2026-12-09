@@ -27,8 +27,8 @@ RUN apt-get -y install bison clang clang-format cmake debhelper desktop-file-uti
   python3-setuptools python3-six python3-xcbgen python-is-python3 qtbase5-dev rsync sudo uuid-dev valgrind vim wdiff x11-apps\
   xcb-proto xfonts-base xvfb xz-utils yasm
 
-# create builder user (including rustup environment)
-RUN groupadd -g 1000 builder && useradd -d /home/builder -g 1000 -u 1000 -m builder 
+# create builder user
+RUN groupadd -g 1000 builder && useradd -d /home/builder -g 1000 -u 1000 -m builder
 # switch to builder user
 USER builder
 
