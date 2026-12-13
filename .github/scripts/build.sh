@@ -42,7 +42,7 @@ else
         ninja -C out/Default -t deps > out/Default/deps.txt
 
 		# Archive everything together (including toolchain.ninja files)
-        tar -czvf "${_out_dir}/chromium_build_study.tar.gz" \
+        tar -czvf "${_out_dir}/chromium_build_log.tar.gz" \
             -C out/Default \
             ninja_build.log \
             build_commands.txt \
