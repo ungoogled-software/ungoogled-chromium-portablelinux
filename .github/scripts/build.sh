@@ -31,9 +31,28 @@ else
 	cd "$_src_dir"
 
     set +e
-	timeout -k 5m -s INT "${_task_timeout}"s ninja -C out/Default chrome chromedriver
+	# Run the build while forcing Ninja to keep all .rsp files on disk
+	timeout -k 5m -s INT "${_task_timeout}"s ninja -C out/Default -d keeprsp chrome chromedriver 2>&1 | tee -a out/Default/ninja_build.log
     rc=$?
     set -e
+
+	if [ "$rc" -eq 0 ]; then
+		# Dump the static command list
+        ninja -C out/Default -t commands chrome chromedriver > out/Default/build_commands.txt
+        ninja -C out/Default -t deps > out/Default/deps.txt
+
+		# Archive everything together (including toolchain.ninja files)
+        tar -czvf "${_out_dir}/chromium_build_study.tar.gz" \
+            -C out/Default \
+            ninja_build.log \
+            build_commands.txt \
+            deps.txt \
+            args.gn \
+            build.ninja \
+            .ninja_log \
+            .ninja_deps \
+            $(cd out/Default && find . -name "*.rsp" -o -name "toolchain.ninja")
+    fi
 
     if [ "${_gha_final}" != "true" ] && [ "$rc" -eq 124 ]; then
         echo "Task timed out after ${_task_timeout}s; continuing in next run."
