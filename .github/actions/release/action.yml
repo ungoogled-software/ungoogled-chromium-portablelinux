@@ -21,7 +21,7 @@ runs:
     - name: Download chromium_build_log.tar.gz artifacts
       uses: actions/download-artifact@v4
       with:
-        pattern: chromium_build_log.tar.gz
+        pattern: chromium_build_log-*.tar.gz
         path: ./release/
         merge-multiple: true
 
@@ -37,5 +37,5 @@ runs:
           release/ungoogled-chromium-*.AppImage
           release/ungoogled-chromium-*.AppImage.zsync
           release/ungoogled-chromium-*_linux.tar.xz
-          release/chromium_build_log.tar.gz
+          release/chromium_build_log-*.tar.gz
           
