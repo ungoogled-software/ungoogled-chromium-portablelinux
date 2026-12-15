@@ -58,7 +58,7 @@ for file in $_files; do
 done
 wait
 
-cp "$_build_dir/src/out/Default/chromium_build_log.tar.gz" "$_release_dir/chromium_build_log.tar.gz"
+cp "$_build_dir/src/out/Default/chromium_build_log.tar.gz" "$_release_dir/chromium_build_log-${_arch}.tar.gz"
 
 wait
 
