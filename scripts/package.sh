@@ -58,7 +58,20 @@ for file in $_files; do
 done
 wait
 
-cp "$_build_dir/src/out/Default/chromium_build_log.tar.gz" "$_release_dir/chromium_build_log-${_arch}.tar.gz"
+_log_src="$_build_dir/src/out/Default/chromium_build_log.tar.gz"
+_log_dst="$_release_dir/chromium_build_log-${_arch}.tar.gz"
+_log_max_size=$((1800 * 1000 * 1000)) # 1.8 GB in bytes, leaving headroom below 2 GB
+
+_log_size=$(stat -c%s -- "$_log_src")
+if (( _log_size > _log_max_size )); then
+    echo "Build log archive is too large: ${_log_size} bytes (limit: ${_log_max_size})" >&2
+    exit 1
+fi
+
+cp -- "$_log_src" "$_log_dst"
+
+
+
 
 wait
 
