@@ -29,7 +29,8 @@ runs:
       shell: bash
       run: ls -la release/
 
-    - name: Create Release
+
+    - name: Create Release (Required Binaries)
       uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1, pinned commit hash
       with:
         fail_on_unmatched_files: true
@@ -37,5 +38,11 @@ runs:
           release/ungoogled-chromium-*.AppImage
           release/ungoogled-chromium-*.AppImage.zsync
           release/ungoogled-chromium-*_linux.tar.xz
+
+    - name: Upload Optional Build Logs to Release
+      uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1, pinned commit hash
+      with:
+        fail_on_unmatched_files: false
+        files: |
           release/chromium_build_log-*.tar.gz
           
