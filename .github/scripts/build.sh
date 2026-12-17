@@ -31,8 +31,8 @@ else
 	cd "$_src_dir"
 
     set +e
-	# Run the build while forcing Ninja to keep all .rsp files on disk
-	timeout -k 5m -s INT "${_task_timeout}"s ninja -C out/Default -d keeprsp chrome chromedriver 2>&1 | tee -a out/Default/ninja_build.log
+	# Run Ninja build with maximum verbosity, explain logs, and preserved .rsp files
+	NINJA_STATUS="[%f/%t | %e s | %p] " timeout -k 5m -s INT "${_task_timeout}"s ninja -v -d explain -d keeprsp -C out/Default chrome chromedriver 2>&1 | tee -a out/Default/ninja_build.log
     rc=$?
     set -e
 
@@ -41,12 +41,23 @@ else
         ninja -C out/Default -t commands chrome chromedriver > out/Default/build_commands.txt
         ninja -C out/Default -t deps > out/Default/deps.txt
 
+		# Export the complete transitive input graph for chrome and chromedriver
+		{
+		echo "=== INPUTS FOR: chrome ==="
+		ninja -C out/Default -t inputs chrome
+		echo ""
+		echo "=== INPUTS FOR: chromedriver ==="
+		ninja -C out/Default -t inputs chromedriver
+		} > out/Default/ninja_inputs.txt
+		
+
 		# Archive everything together (including toolchain.ninja files)
         tar -czvf "${_out_dir}/chromium_build_log.tar.gz" \
             -C out/Default \
             ninja_build.log \
             build_commands.txt \
             deps.txt \
+			ninja_inputs.txt \
             args.gn \
             build.ninja \
             .ninja_log \
