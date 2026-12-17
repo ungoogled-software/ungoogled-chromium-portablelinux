@@ -56,6 +56,6 @@ runs:
       with:
         name: chromium_build_log-${{ env.ARCH }}.tar.gz
         path: build/release/chromium_build_log-${{ env.ARCH }}.tar.gz
-        if-no-files-found: error
+        if-no-files-found: ignore
         compression-level: 0
 
