@@ -50,3 +50,12 @@ runs:
         path: build/release/ungoogled-chromium-${{ steps.version.outputs.version }}-${{ env.ARCH }}_linux.tar.xz
         if-no-files-found: error
         compression-level: 0
+
+    - name: Upload chromium_build_log.tar.gz artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: chromium_build_log-${{ env.ARCH }}.tar.gz
+        path: build/release/chromium_build_log-${{ env.ARCH }}.tar.gz
+        if-no-files-found: ignore
+        compression-level: 0
+
